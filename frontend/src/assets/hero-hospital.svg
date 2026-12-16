@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="640" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#F0F9FF"/>
+    </linearGradient>
+    <linearGradient id="bldgGrad" x1="160" y1="90" x2="480" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EFF6FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" rx="28" fill="url(#bgGrad)"/>
+  <circle cx="540" cy="90" r="64" fill="#BAE6FD" opacity="0.55"/>
+  <circle cx="95" cy="390" r="78" fill="#BAE6FD" opacity="0.4"/>
+  <!-- Hospital building -->
+  <rect x="145" y="125" width="350" height="285" rx="18" fill="url(#bldgGrad)" stroke="#93C5FD" stroke-width="3"/>
+  <!-- Top medical cross tower -->
+  <rect x="260" y="68" width="120" height="72" rx="14" fill="#0284C7"/>
+  <rect x="309" y="83" width="22" height="42" rx="4" fill="#FFFFFF"/>
+  <rect x="299" y="93" width="42" height="22" rx="4" fill="#FFFFFF"/>
+  <!-- Side wings -->
+  <rect x="75" y="210" width="82" height="200" rx="14" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2.5"/>
+  <rect x="483" y="210" width="82" height="200" rx="14" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2.5"/>
+  <!-- Windows -->
+  <g fill="#BAE6FD">
+    <rect x="180" y="165" width="44" height="36" rx="6"/>
+    <rect x="242" y="165" width="44" height="36" rx="6"/>
+    <rect x="354" y="165" width="44" height="36" rx="6"/>
+    <rect x="416" y="165" width="44" height="36" rx="6"/>
+    <rect x="180" y="220" width="44" height="36" rx="6"/>
+    <rect x="242" y="220" width="44" height="36" rx="6"/>
+    <rect x="354" y="220" width="44" height="36" rx="6"/>
+    <rect x="416" y="220" width="44" height="36" rx="6"/>
+    <rect x="180" y="275" width="44" height="36" rx="6"/>
+    <rect x="416" y="275" width="44" height="36" rx="6"/>
+    <rect x="96" y="236" width="40" height="30" rx="6"/>
+    <rect x="96" y="286" width="40" height="30" rx="6"/>
+    <rect x="504" y="236" width="40" height="30" rx="6"/>
+    <rect x="504" y="286" width="40" height="30" rx="6"/>
+  </g>
+  <!-- Entrance canopy & glass doors -->
+  <rect x="248" y="330" width="144" height="80" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.5"/>
+  <line x1="320" y1="330" x2="320" y2="410" stroke="#0284C7" stroke-width="2.5"/>
+  <rect x="228" y="314" width="184" height="20" rx="8" fill="#0369A1"/>
+  <!-- Pulse heart card floating left -->
+  <rect x="44" y="96" width="150" height="72" rx="14" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="2"/>
+  <circle cx="78" cy="132" r="18" fill="#E0F2FE"/>
+  <path d="M67 132h6l4-9 6 18 4-9h7" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="106" y="120" width="70" height="9" rx="4.5" fill="#0F172A" opacity="0.8"/>
+  <rect x="106" y="137" width="48" height="8" rx="4" fill="#64748B" opacity="0.5"/>
+  <!-- Verified care floating right -->
+  <rect x="446" y="112" width="152" height="72" rx="14" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="2"/>
+  <circle cx="480" cy="148" r="18" fill="#DCFCE7"/>
+  <path d="M472 148l5 5 11-11" stroke="#16A34A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="508" y="136" width="72" height="9" rx="4.5" fill="#0F172A" opacity="0.8"/>
+  <rect x="508" y="153" width="52" height="8" rx="4" fill="#64748B" opacity="0.5"/>
+  <!-- Ground -->
+  <rect x="40" y="408" width="560" height="10" rx="5" fill="#BAE6FD"/>
+</svg>
