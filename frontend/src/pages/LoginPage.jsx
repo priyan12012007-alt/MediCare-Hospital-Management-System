@@ -165,6 +165,22 @@ const LoginPage = () => {
               Register here
             </Link>
           </p>
+
+          <p
+            style={{
+              textAlign: 'center',
+              marginTop: '0.85rem',
+              paddingTop: '0.85rem',
+              borderTop: '1px solid var(--border-subtle)',
+              fontSize: '0.85rem',
+              color: 'var(--text-muted)',
+            }}
+          >
+            Hospital administrator?{' '}
+            <Link to="/admin/login" style={{ color: '#0f172a', fontWeight: 600 }}>
+              Admin Login
+            </Link>
+          </p>
         </div>
       </main>
       <Footer />

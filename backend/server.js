@@ -8,6 +8,7 @@ const connectDB = require('./config/db');
 const { seedDatabaseIfEmpty } = require('./config/seed');
 
 const authRoutes = require('./routes/authRoutes');
+const adminRoutes = require('./routes/adminRoutes');
 const doctorRoutes = require('./routes/doctorRoutes');
 const appointmentRoutes = require('./routes/appointmentRoutes');
 const patientRoutes = require('./routes/patientRoutes');
@@ -43,7 +44,7 @@ app.use(
       return callback(new Error('Not allowed by CORS policy'));
     },
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
   })
 );
 
@@ -76,18 +77,21 @@ const authLimiter = rateLimit({
 
 app.use('/api', apiLimiter);
 app.use('/api/auth', authLimiter);
+app.use('/api/admin/auth', authLimiter);
 
 // Health check route
 app.get('/api/health', (_req, res) => {
   res.status(200).json({
     success: true,
     service: 'MediCare Hospital Management System API',
-    authMode: 'Classroom Demo (bcryptjs password hashing only, no JWT/session tokens)',
+    authMode:
+      'Dual Portal Auth: Patient Portal (bcrypt demo login) & Admin Portal (separate Admin collection with bcrypt + JWT)',
   });
 });
 
 // API routes
 app.use('/api/auth', authRoutes);
+app.use('/api/admin', adminRoutes);
 app.use('/api/doctors', doctorRoutes);
 app.use('/api/appointments', appointmentRoutes);
 app.use('/api/patients', patientRoutes);

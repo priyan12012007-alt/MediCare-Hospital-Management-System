@@ -36,10 +36,12 @@ const Footer = () => {
           </div>
 
           <div>
-            <h4 className="footer-title">Patient Portal</h4>
+            <h4 className="footer-title">Patient & Admin Portals</h4>
             <ul className="footer-links">
               <li><Link to="/register">Patient Registration</Link></li>
               <li><Link to="/login">Patient Login</Link></li>
+              <li><Link to="/admin/login">Admin Login</Link></li>
+              <li><Link to="/admin/dashboard">Admin Dashboard</Link></li>
               <li><Link to="/appointments">My Appointments</Link></li>
               <li><Link to="/medical-records">Medical Records</Link></li>
               <li><Link to="/profile">My Profile</Link></li>
@@ -67,7 +69,7 @@ const Footer = () => {
 
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} MediCare Hospital Management System. Fictional educational project.</span>
-          <span>No JWT / Session Auth (Classroom Demo)</span>
+          <span>Separate Patient Demo & Admin JWT Portals</span>
         </div>
       </div>
     </footer>

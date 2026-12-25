@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { HeartPulse, LayoutDashboard, LogOut, Menu, X } from 'lucide-react';
+import { HeartPulse, LayoutDashboard, LogOut, Menu, ShieldCheck, X } from 'lucide-react';
 import { useDemoUser } from '../context/DemoUserContext';
+import { useAdminAuth } from '../context/AdminAuthContext';
 
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { demoPatient, clearDemoPatient } = useDemoUser();
+  const { isAdminAuthenticated, logoutAdmin } = useAdminAuth();
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -27,6 +29,12 @@ const Navbar = () => {
     clearDemoPatient();
     setMobileOpen(false);
     navigate('/login');
+  };
+
+  const handleAdminLogout = () => {
+    logoutAdmin();
+    setMobileOpen(false);
+    navigate('/admin/login');
   };
 
   return (
@@ -94,7 +102,7 @@ const Navbar = () => {
             <>
               <Link to="/dashboard" className="btn btn-soft btn-sm">
                 <LayoutDashboard size={16} />
-                Dashboard
+                Patient Dashboard
               </Link>
               <button
                 type="button"
@@ -108,12 +116,34 @@ const Navbar = () => {
           ) : (
             <>
               <Link to="/login" className="btn btn-outline btn-sm">
-                Login
+                Patient Login
               </Link>
               <Link to="/register" className="btn btn-primary btn-sm">
                 Register
               </Link>
             </>
+          )}
+
+          {isAdminAuthenticated ? (
+            <>
+              <Link to="/admin/dashboard" className="btn admin-btn-soft btn-sm">
+                <ShieldCheck size={15} />
+                Admin Dashboard
+              </Link>
+              <button
+                type="button"
+                className="btn btn-outline btn-sm"
+                onClick={handleAdminLogout}
+              >
+                <LogOut size={15} />
+                Admin Logout
+              </button>
+            </>
+          ) : (
+            <Link to="/admin/login" className="btn admin-btn-outline btn-sm">
+              <ShieldCheck size={15} />
+              Admin Login
+            </Link>
           )}
         </div>
 
@@ -163,46 +193,82 @@ const Navbar = () => {
           <Link to="/contact" className="nav-link" onClick={() => setMobileOpen(false)}>
             Contact
           </Link>
-          <div style={{ display: 'flex', gap: '0.65rem', paddingTop: '0.5rem' }}>
-            {demoPatient ? (
-              <>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem', paddingTop: '0.5rem' }}>
+            <div style={{ display: 'flex', gap: '0.65rem' }}>
+              {demoPatient ? (
+                <>
+                  <Link
+                    to="/dashboard"
+                    className="btn btn-primary btn-sm"
+                    style={{ flex: 1 }}
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    Patient Dashboard
+                  </Link>
+                  <button
+                    type="button"
+                    className="btn btn-outline btn-sm"
+                    style={{ flex: 1 }}
+                    onClick={handleLogout}
+                  >
+                    Exit Demo
+                  </button>
+                </>
+              ) : (
+                <>
+                  <Link
+                    to="/login"
+                    className="btn btn-outline btn-sm"
+                    style={{ flex: 1 }}
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    Patient Login
+                  </Link>
+                  <Link
+                    to="/register"
+                    className="btn btn-primary btn-sm"
+                    style={{ flex: 1 }}
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    Register
+                  </Link>
+                </>
+              )}
+            </div>
+
+            <div style={{ display: 'flex', gap: '0.65rem' }}>
+              {isAdminAuthenticated ? (
+                <>
+                  <Link
+                    to="/admin/dashboard"
+                    className="btn admin-btn-primary btn-sm"
+                    style={{ flex: 1 }}
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    <ShieldCheck size={15} />
+                    Admin Dashboard
+                  </Link>
+                  <button
+                    type="button"
+                    className="btn btn-outline btn-sm"
+                    style={{ flex: 1 }}
+                    onClick={handleAdminLogout}
+                  >
+                    Admin Logout
+                  </button>
+                </>
+              ) : (
                 <Link
-                  to="/dashboard"
-                  className="btn btn-primary btn-sm"
+                  to="/admin/login"
+                  className="btn admin-btn-outline btn-sm"
                   style={{ flex: 1 }}
                   onClick={() => setMobileOpen(false)}
                 >
-                  Dashboard
+                  <ShieldCheck size={15} />
+                  Admin Login
                 </Link>
-                <button
-                  type="button"
-                  className="btn btn-outline btn-sm"
-                  style={{ flex: 1 }}
-                  onClick={handleLogout}
-                >
-                  Exit Demo
-                </button>
-              </>
-            ) : (
-              <>
-                <Link
-                  to="/login"
-                  className="btn btn-outline btn-sm"
-                  style={{ flex: 1 }}
-                  onClick={() => setMobileOpen(false)}
-                >
-                  Login
-                </Link>
-                <Link
-                  to="/register"
-                  className="btn btn-primary btn-sm"
-                  style={{ flex: 1 }}
-                  onClick={() => setMobileOpen(false)}
-                >
-                  Register
-                </Link>
-              </>
-            )}
+              )}
+            </div>
           </div>
         </div>
       )}

@@ -2,6 +2,7 @@ const bcrypt = require('bcryptjs');
 const mongoose = require('mongoose');
 const dotenv = require('dotenv');
 const User = require('../models/User');
+const Admin = require('../models/Admin');
 const Doctor = require('../models/Doctor');
 const Appointment = require('../models/Appointment');
 const MedicalRecord = require('../models/MedicalRecord');
@@ -119,6 +120,28 @@ const seedDatabaseIfEmpty = async () => {
       role: 'PATIENT',
     });
     console.log('Seeded fictional demo patient (demo.patient@medicare.local).');
+  }
+
+  const defaultAdminEmail = (process.env.ADMIN_EMAIL || 'admin@medicare.local')
+    .trim()
+    .toLowerCase();
+  const defaultAdminPassword = process.env.ADMIN_PASSWORD || 'Admin@12345!';
+  const defaultAdminName = (process.env.ADMIN_NAME || 'System Administrator').trim();
+  const defaultAdminDepartment = (
+    process.env.ADMIN_DEPARTMENT || 'Hospital Administration'
+  ).trim();
+
+  const existingAdmin = await Admin.findOne({ email: defaultAdminEmail });
+  if (!existingAdmin) {
+    const hashedAdminPassword = await bcrypt.hash(defaultAdminPassword, 12);
+    await Admin.create({
+      name: defaultAdminName,
+      email: defaultAdminEmail,
+      password: hashedAdminPassword,
+      role: 'ADMIN',
+      department: defaultAdminDepartment,
+    });
+    console.log(`Seeded default admin account (${defaultAdminEmail}).`);
   }
 
   const appointmentCount = await Appointment.countDocuments();
